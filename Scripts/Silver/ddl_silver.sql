@@ -1,5 +1,5 @@
 
--- Silver layer ddl
+-- Silver layer ddl here we add the metadata columns in each tables and the structure is almost same as bronze layer we just copy and paste the schema of other tables add the metadata here.
 use silver;
 
 
@@ -13,7 +13,7 @@ cst_lastname Varchar (20),
 	cst_marital_status Varchar (20),
 	cst_gndr Varchar (10),
 	cst_create_date date,
-    dwh_create_date Datetime default now()
+    dwh_create_date Datetime default now() -- metadata column for silver layer
 );
 
 
@@ -26,7 +26,7 @@ prd_cost int ,
 prd_line Varchar (10),
 prd_start_dt date,
 prd_end_dt date,
-    dwh_create_date Datetime default now()
+    dwh_create_date Datetime default now()  -- metadata column for silver layer
 );
 
 rename table prd_info to crm_prd_info;
@@ -42,7 +42,7 @@ sls_due_dt date ,
 sls_sales int,
 sls_quantity int,
 sls_price int,
-    dwh_create_date Datetime default now()
+    dwh_create_date Datetime default now()  -- metadata column for silver layer
 );
 
  
@@ -53,14 +53,14 @@ create table erp_CUST_AZ12 (
 	CID varchar(30),
 	BDATE date,
 	GEN varchar(10),
-    dwh_create_date Datetime default now()
+    dwh_create_date Datetime default now()  -- metadata column for silver layer
 );
 
 Drop table if exists erp_LOC_A101;
 create table erp_LOC_A101 (
 	CID varchar(30),
 	CNTRY varchar(10),
-    dwh_create_date Datetime default now()
+    dwh_create_date Datetime default now()  -- metadata column for silver layer
 );
 
 Drop table if exists erp_PX_CAT_G1V2;
@@ -69,5 +69,5 @@ create table erp_PX_CAT_G1V2 (
     CAT varchar (20),
 	SUBCAT varchar (20),
 	MAINTENANCE varchar(10),
-    dwh_create_date Datetime default now()
+    dwh_create_date Datetime default now()  -- metadata column for silver layer
 );
