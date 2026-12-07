@@ -17,19 +17,18 @@ cst_lastname Varchar (20),
 );
 
 
-Drop table if exists prd_info;
-create table prd_info (
+Drop table if exists silver.crm_prd_info;
+create table silver.crm_prd_info (
 prd_id int,
+cat_id varchar(10),
 prd_key	Varchar(20) ,
 prd_nm Varchar (20) ,
 prd_cost int ,
-prd_line Varchar (10),
+prd_line Varchar (20),
 prd_start_dt date,
 prd_end_dt date,
-    dwh_create_date Datetime default now()  -- metadata column for silver layer
+    dwh_create_date Datetime default now()
 );
-
-rename table prd_info to crm_prd_info;
  
 Drop table if exists crm_sales_details;
 create table crm_sales_details (
