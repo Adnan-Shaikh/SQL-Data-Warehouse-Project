@@ -90,3 +90,60 @@ when cast(cst_create_date as char)  = '0000-00-00' then null else cst_create_dat
 )t where flag_last =1; -- removing duplicates
 
 select * from crm_cust_info;
+
+
+
+-- Clean crm_prd_info
+select * from crm_prd_info ;
+
+select count(*),prd_key from crm_prd_info group by prd_key having count(*) > 1;
+
+select * from crm_prd_info where trim(prd_key) != prd_key; 
+/* 
+no leading or trailing spaces found  although by using the query above it was found that this column has duplicates but by analysing
+the rest of data associated with it i got to know that it may be a different order
+*/
+select count(*) from crm_prd_info where prd_nm != trim(prd_nm); -- 69 leading and trailing spaces found use trim() function
+
+
+select * from crm_prd_info ;
+
+-- final query that handles data consistency ,standardisation and normalization 
+select 
+prd_id, 
+replace(substring(prd_key,1,5),'-','_') as cat_id,
+substring(prd_key,7,length(prd_key)) as prd_key,
+trim(prd_nm) as prd_nm,
+prd_cost,
+case trim(upper(prd_line)) 
+	when 'M' then 'Mountain'
+	when 'S' then 'Other sales route'
+	when 'R' then 'Roads'
+	when 't' then 'touring'
+	else 'n/a'
+end as prd_line,
+prd_start_dt,
+subdate(lead(prd_start_dt) over (partition by prd_key order by prd_start_dt), interval 1 day) as prd_end_dt
+from crm_prd_info;
+
+
+TRUNCATE TABLE silver.crm_prd_info;
+insert into silver.crm_prd_info(prd_id,cat_id,prd_key,prd_nm , prd_cost, prd_line, prd_start_dt,prd_end_dt) 
+select 
+prd_id, 
+replace(substring(prd_key,1,5),'-','_') as cat_id,
+substring(prd_key,7,length(prd_key)) as prd_key,
+trim(prd_nm) as prd_nm,
+prd_cost,
+case trim(upper(prd_line)) 
+	when 'M' then 'Mountain'
+	when 'S' then 'Other sales route'
+	when 'R' then 'Roads'
+	when 't' then 'touring'
+	else 'n/a'
+end as prd_line,
+prd_start_dt,
+subdate(lead(prd_start_dt) over (partition by prd_key order by prd_start_dt), interval 1 day) as prd_end_dt
+from crm_prd_info;
+
+select * from crm_prd_info;
