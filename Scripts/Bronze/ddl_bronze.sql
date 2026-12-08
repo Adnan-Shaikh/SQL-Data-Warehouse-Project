@@ -68,7 +68,7 @@ create table erp_CUST_AZ12 (
 Drop table if exists erp_LOC_A101;
 create table erp_LOC_A101 (
 	CID varchar(30),
-	CNTRY varchar(10)
+	CNTRY varchar(20)
 );
 
 Drop table if exists erp_PX_CAT_G1V2;
