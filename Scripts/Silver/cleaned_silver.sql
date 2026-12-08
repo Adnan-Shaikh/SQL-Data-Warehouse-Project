@@ -171,3 +171,22 @@ end as sls_price
 from bronze.crm_sales_details;
     
 select * from crm_sales_details;
+
+
+-- clean and load erp_cust_az12
+
+select * from erp_cust_az12;
+
+insert into silver.erp_cust_az12(cid,BDATE,gen)
+select substring(CID,4,length(CID)) as CID,
+case when erp_cust_az12.BDATE > now() then null
+	 else erp_cust_az12.BDATE
+end as BDATE,
+case when upper(trim(GEN)) in ('F','FEMALE') then 'Female'
+	 when upper(trim(GEN)) in ('M','MALE') then 'Male'
+     else 'n/a'
+     end as GEN
+from erp_cust_az12
+;
+
+select * from erp_cust_az12 where gen not in ('Male','Female'); -- Data Quality Check
