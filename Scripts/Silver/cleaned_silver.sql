@@ -168,11 +168,6 @@ case when sls_price is null or sls_price <= 0
 	then sls_sales / nullif(abs(sls_quantity),0)
 else sls_price
 end as sls_price
-from bronze.crm_sales_details 
-where sls_sales != sls_quantity * sls_price or -- business rules
-	sls_sales is not null or sls_sales <=0 or 
-	sls_quantity is not null or sls_quantity <=0 or 
-    sls_price is not null or sls_price <=0
-    order by sls_sales , sls_quantity ,sls_price;
+from bronze.crm_sales_details;
     
-select * from silver.crm_sales_details;
+select * from crm_sales_details;
