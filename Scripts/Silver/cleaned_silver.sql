@@ -147,3 +147,32 @@ subdate(lead(prd_start_dt) over (partition by prd_key order by prd_start_dt), in
 from crm_prd_info;
 
 select * from crm_prd_info;
+
+-- Load data into silver.crm_sales_details
+truncate table silver.crm_sales_details;
+
+insert into silver.crm_sales_details (sls_ord_num, sls_prd_key, sls_cust_id, sls_order_dt, sls_ship_dt, sls_due_dt,sls_sales,sls_quantity,sls_price)
+select distinct
+sls_ord_num,
+sls_prd_key,
+sls_cust_id,
+nullif(sls_order_dt,0000-00-00),
+sls_ship_dt,
+sls_due_dt,
+case when sls_sales is null or sls_sales <=0 or sls_sales != sls_quantity * abs(sls_price) 
+	then sls_quantity * abs(sls_price )
+	 else sls_sales 
+end as sls_sales,
+sls_quantity,
+case when sls_price is null or sls_price <= 0
+	then sls_sales / nullif(abs(sls_quantity),0)
+else sls_price
+end as sls_price
+from bronze.crm_sales_details 
+where sls_sales != sls_quantity * sls_price or -- business rules
+	sls_sales is not null or sls_sales <=0 or 
+	sls_quantity is not null or sls_quantity <=0 or 
+    sls_price is not null or sls_price <=0
+    order by sls_sales , sls_quantity ,sls_price;
+    
+select * from silver.crm_sales_details;
