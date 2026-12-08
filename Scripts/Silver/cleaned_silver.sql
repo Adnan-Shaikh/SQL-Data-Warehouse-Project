@@ -204,3 +204,18 @@ end as cntry
 from bronze.erp_loc_a101
 ;
 select * from silver.erp_loc_a101;
+
+
+-- Clean and load erp_px_cat_g1v2
+
+select * from erp_px_cat_g1v2 where trim(cat) != cat; -- no leading or trailing spaces all 3 columns
+select distinct cat from erp_px_cat_g1v2; -- consistent data
+select distinct subcat from erp_px_cat_g1v2 where trim(subcat) != subcat; -- consistent data
+select distinct maintenance from erp_px_cat_g1v2;
+
+-- the data can be loaded in the silver layer as this table passes all the quality checks and needs no transformation
+
+insert into silver.erp_px_cat_g1v2 (id,cat,subcat,MAINTENANCE)
+select * from bronze.erp_px_cat_g1v2;
+
+select * from silver.erp_px_cat_g1v2;
