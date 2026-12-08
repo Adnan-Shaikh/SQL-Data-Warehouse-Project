@@ -190,3 +190,17 @@ from erp_cust_az12
 ;
 
 select * from erp_cust_az12 where gen not in ('Male','Female'); -- Data Quality Check
+
+-- clean and load erp_loc_a101
+select distinct cntry from erp_loc_a101;
+
+insert into silver.erp_loc_a101 (cid,cntry)
+select replace(cid,'-','') as CID,
+case When upper(trim(cntry)) in ('US','USA') then 'United States'
+	when upper(trim(cntry)) in ('DE','GERMANY') then 'Germany'
+    when trim(cntry) = '' or cntry is null then 'n/a'
+    else cntry
+end as cntry
+from bronze.erp_loc_a101
+;
+select * from silver.erp_loc_a101;
