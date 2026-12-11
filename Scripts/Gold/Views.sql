@@ -55,4 +55,22 @@ select distinct gender from dim_customers; -- Data Correctness check
 
 
 
+create view dim_products as
+select 
+	row_number() over (order by prd_start_dt ) as Product_key,
+	pd.prd_id as Product_id,
+    pd.prd_key as Product_number,
+	pd.prd_nm as Product_name,
+	pd.cat_id as Category_id,
+    ed.CAT as Category,
+	ed.SUBCAT as 'Sub-Category',
+	pd.prd_cost as Product_cost,
+	pd.prd_line as Product_line,
+	ed.MAINTENANCE,
+	pd.prd_start_dt Start_date
+from silver.crm_prd_info pd
+left join silver.erp_px_cat_g1v2 ed
+on pd.cat_id = ed.ID
+where pd.prd_end_dt is null
+;
 
