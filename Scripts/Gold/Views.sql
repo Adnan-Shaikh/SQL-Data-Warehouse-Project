@@ -74,3 +74,25 @@ on pd.cat_id = ed.ID
 where pd.prd_end_dt is null
 ;
 
+
+-- Creating Fact table
+create View Fact_sales as
+select
+    sl.sls_ord_num as Order_number, 
+	pr.Product_key as Product_key,
+	dc.Customer_key as Customer_key,
+	sl.sls_order_dt  as Order_Date,
+	sl.sls_ship_dt as Shipping_Date ,
+	sl.sls_due_dt as Due_Date ,
+    sl.sls_quantity as Quantity_Ordered,  
+	sl.sls_sales as Total_Sales ,
+	sl.sls_price as Sales_Price
+    
+from silver.crm_sales_details sl
+left join gold.dim_customers dc
+on sl.sls_cust_id = dc.Customer_id
+left join gold.dim_products pr
+on sl.sls_prd_key = pr.Product_number
+;
+
+select * from gold.fact_sales;
